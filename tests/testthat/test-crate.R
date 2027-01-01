@@ -247,8 +247,11 @@ test_that("crates passed to `...` are not re-crated", {
   expect_identical(fn(123), format_bytes(123))
 })
 
-test_that("crates are compiled", {
+test_that("crates and their helpers are compiled", {
   skip_on_cran()
-  fn <- crate(function(x) x + 1L)
+  helper <- function(x) x + 1L
+  fn <- crate(function(x) helper(x), helper = helper)
+
   expect_true(is_compiled(fn))
+  expect_true(is_compiled(fn_env(fn)$helper))
 })

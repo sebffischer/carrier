@@ -131,7 +131,7 @@ crate <- function(
     x <- env[[name]]
     if (is_closure(x) && !isNamespace(environment(x)) && !is_crate(x)) {
       environment(x) <- env
-      env[[name]] <- zap_srcref(x)
+      env[[name]] <- compiler::cmpfun(zap_srcref(x))
     }
   }
 
@@ -175,9 +175,7 @@ crate <- function(
   }
 
   # Remove potentially heavy srcrefs (#6)
-  fn <- zap_srcref(fn)
-
-  fn <- compiler::cmpfun(fn)
+  fn <- compiler::cmpfun(zap_srcref(fn))
 
   new_crate(fn)
 }
