@@ -2,8 +2,7 @@
 
 ## New features
 
-* `crate()` received argument `.compile`, which is `TRUE`
-  by default.
+* `crate()` now byte-compiles functions.
 
 # carrier 0.4.0
 

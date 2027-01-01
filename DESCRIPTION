@@ -19,8 +19,7 @@ Depends:
     R (>= 4.1)
 Imports:
     lobstr,
-    rlang (>= 1.0.1),
-    utils
+    rlang (>= 1.0.1)
 Suggests:
     testthat (>= 3.0.0)
 ByteCompile: true
